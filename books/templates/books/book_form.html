@@ -1,0 +1,18 @@
+
+{% extends 'books/base.html' %}
+
+{% block title %}Book Details | Book Management{% endblock %}
+
+{% block content %}
+
+<section class="form-card">
+    <h2>{% if object %}Edit Book{% else %}Add Book{% endif %}</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="button" type="submit">Save Book</button>
+        <a class="cancel-link" href="{% url 'book_list' %}">Cancel</a>
+    </form>
+</section>
+
+{% endblock %}

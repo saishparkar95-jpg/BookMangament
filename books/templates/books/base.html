@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Book Management{% endblock %}</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f0f3f7;
+            color: #355270;
+            font-family: Arial, sans-serif;
+        }
+
+        .topbar {
+            min-height: 82px;
+            padding: 18px 4.5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: #b7cde3;
+        }
+
+        .brand {
+            color: #355270;
+            font-size: 30px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 34px;
+        }
+
+        .navigation a {
+            color: #355270;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        .navigation a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            min-height: 300px;
+            margin: 48px auto;
+            padding: 42px 4%;
+            width: min(96%, 1240px);
+            background: #fff;
+            border-radius: 24px;
+            box-shadow: 0 8px 30px rgba(53, 82, 112, 0.08);
+        }
+
+        h2 {
+            margin: 0 0 26px;
+            font-size: 30px;
+        }
+
+        a {
+            color: #1452c4;
+        }
+
+        .button {
+            display: inline-block;
+            margin-bottom: 24px;
+            padding: 11px 17px;
+            border: 0;
+            border-radius: 6px;
+            background: #315d84;
+            color: #fff;
+            font: inherit;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background: #244766;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 17px 19px;
+            border: 1px solid #e3eaf1;
+        }
+
+        th {
+            background: #dce7f1;
+            font-size: 18px;
+        }
+
+        td {
+            font-size: 17px;
+        }
+
+        .actions {
+            white-space: nowrap;
+        }
+
+        .actions a {
+            margin-right: 12px;
+        }
+
+        .form-card {
+            max-width: 600px;
+        }
+
+        .form-card p {
+            margin: 0 0 18px;
+        }
+
+        .form-card label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 700;
+        }
+
+        .form-card input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #bdcbd9;
+            border-radius: 5px;
+            font: inherit;
+        }
+
+        .cancel-link {
+            margin-left: 12px;
+        }
+
+        @media (max-width: 640px) {
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .brand {
+                font-size: 25px;
+            }
+
+            .navigation {
+                gap: 20px;
+            }
+
+            main {
+                margin: 24px auto;
+                padding: 28px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{% url 'book_list' %}">📚 Book Management</a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="{% url 'book_list' %}">Home</a>
+            <a href="{% url 'book_list' %}">Books</a>
+            <a href="{% url 'admin:index' %}">Admin</a>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
